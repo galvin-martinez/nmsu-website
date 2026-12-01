@@ -35,7 +35,9 @@ professional audience: a shorter About Me, course skills on the Experience
 page, and a Projects page of evidence (what I did, what skill it shows), with
 the Lab 6 chart drawn as inline SVG. The Gardening and Vacationing cards came
 off Projects (a line about each moved to Interests); `hatch-green-chile.txt`
-and `next-vacation.ics` stay in `assets/`, unlinked.
+and `next-vacation.ics` stay in `assets/`, unlinked. The hero's Discord link
+became a Resume link to `assets/Martinez_Galvin_Resume.pdf` (the Lab 9 PDF,
+opened in a new tab).
 
 The site as it was before is the **`pre-lab9`** branch. To put it back after
 the course, revert the Lab 9 merge, or restore the files from that branch:
