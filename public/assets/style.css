@@ -637,6 +637,107 @@ section h2 {
   color: var(--color-brand-fg);
 }
 
+/* Projects page (Lab 9): course line under each card title, the "What I
+   did" / "Skills it shows" sub-headings, smaller skill chips, and the Lab 6
+   chart. The chart is inline SVG so it follows the theme tokens; the CSP
+   (style-src 'self') blocks inline styles, so everything is styled here. */
+.card-meta {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-top: -0.4rem;
+}
+
+.card h3,
+section h3 {
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0.4rem;
+}
+
+.tag-list--compact li {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+}
+
+.chart-figure {
+  margin: 1rem 0;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.chart-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.chart-tick {
+  fill: var(--color-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-label,
+.chart-value {
+  fill: var(--color-text);
+  font-size: 12px;
+}
+
+.chart-label--key,
+.chart-value {
+  font-weight: 700;
+}
+
+/* Azure Sky: passes the dataviz lightness and contrast checks against both
+   the light (#fff) and dark (#1e1719) card surfaces, so one value serves both. */
+.chart-bar {
+  fill: var(--color-azure);
+}
+
+.chart-bar:hover {
+  opacity: 0.75;
+}
+
+.chart-figure figcaption {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+}
+
+.chart-data summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-brand-fg);
+}
+
+.chart-data table {
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.chart-data caption {
+  text-align: left;
+  color: var(--color-muted);
+  padding-bottom: 0.3rem;
+}
+
+.chart-data th,
+.chart-data td {
+  padding: 0.25rem 0.9rem 0.25rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.chart-data td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .button {
   display: inline-block;
   background: var(--color-brand-strong);

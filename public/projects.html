@@ -4,13 +4,13 @@
   <meta charset="UTF-8" >
   <meta name="viewport" content="width=device-width, initial-scale=1.0" >
   <title>Projects — Galvin Martinez</title>
-  <meta name="description" content="Projects and accomplishments by Galvin Martinez." >
+  <meta name="description" content="Examples of Galvin Martinez's work, each with what he did and the skills it shows." >
   <link rel="canonical" href="https://nmsu.galvin.pro/projects.html" >
   <link rel="author" href="/humans.txt" >
   <meta property="og:type" content="website" >
   <meta property="og:site_name" content="Galvin Martinez" >
   <meta property="og:title" content="Projects — Galvin Martinez" >
-  <meta property="og:description" content="Homelabbing, gardening and travel — projects and accomplishments by Galvin Martinez." >
+  <meta property="og:description" content="A hand-built website, an Excel data analysis, an AI data-center investigation and a homelab: examples of Galvin Martinez's work." >
   <meta property="og:url" content="https://nmsu.galvin.pro/projects.html" >
   <meta property="og:image" content="https://nmsu.galvin.pro/assets/og-card.png" >
   <meta property="og:image:type" content="image/png" >
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Galvin Martinez, New Mexico State University Global Campus student" >
   <meta name="twitter:card" content="summary_large_image" >
   <meta name="twitter:title" content="Projects — Galvin Martinez" >
-  <meta name="twitter:description" content="Homelabbing, gardening and travel — projects and accomplishments by Galvin Martinez." >
+  <meta name="twitter:description" content="A hand-built website, an Excel data analysis, an AI data-center investigation and a homelab: examples of Galvin Martinez's work." >
   <meta name="twitter:image" content="https://nmsu.galvin.pro/assets/og-card.png" >
   <meta name="twitter:image:alt" content="Galvin Martinez, New Mexico State University Global Campus student" >
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="any" >
@@ -119,75 +119,209 @@
 
   <main id="main-content">
     <h1>Projects</h1>
+    <p>
+      Examples of what I can do, each with what I did and the skills it shows. The first three come
+      from Modern Computing in Practice (CSCI 1115G) at NMSU, Fall 2026. The last is my own project.
+    </p>
 
     <article class="card" aria-labelledby="project1-heading">
-      <h2 id="project1-heading">Homelabbing</h2>
+      <h2 id="project1-heading">This Website</h2>
+      <p class="card-meta">CSCI 1115G, Labs 3 and 4 &middot; Fall 2026</p>
+      <h3>What I did</h3>
       <p>
-        Now that I am older and (as my boss would say) have "adult money", I have the computer(s) of
-        my dreams. I have all the computer hardware my younger self could only fathom. I have a dedicated
-        server chassis made by 45Drives called the <a href="https://store.45homelab.com/configure/hl15" target="_blank" rel="noopener">HL15</a>,
-        and she is a beaut. Filled with server-grade components, it's sure to last me quite a long time. I've ran both fiber and CAT6 cabling within the walls of my home
-        to some sweet <a href="https://store.ui.com/us/en">Ubiquiti</a> gear to act as my backbone of the raw power.
+        I hand-coded this site in HTML and CSS, without a site builder or framework. It has light and
+        dark themes, a skip-to-content link and navigation that works from the keyboard. Instead of
+        using a hosting service, I publish it myself: each change I push to my GitLab server rebuilds
+        the site's nginx container and puts it live. I added security headers (a Content-Security-Policy
+        and HSTS) and confirmed them on the live site, and I check every page with an HTML validator and
+        an automated accessibility test (pa11y, WCAG 2 AA) before publishing.
       </p>
-      <img src="assets/hl15-front-panel.svg"
-           alt="HL15 server front panel" >
       <p>
-        <a class="file-link" href="assets/deployment-path.svg" download>
-          Download my deployment path diagram (how this website is served to you)
+        <a class="file-link" href="assets/deployment-path.svg">
+          See the diagram of how a change gets from my laptop to your browser
         </a>
       </p>
+      <h3>Skills it shows</h3>
+      <ul class="tag-list tag-list--compact">
+        <li>HTML &amp; CSS</li>
+        <li>Web Accessibility</li>
+        <li>Automated Deployment</li>
+        <li>Web Security Basics</li>
+        <li>Testing Before Release</li>
+      </ul>
     </article>
 
     <article class="card accent-sunset" aria-labelledby="project2-heading">
-      <h2 id="project2-heading">Gardening</h2>
+      <h2 id="project2-heading">Employment Data Analysis in Excel</h2>
+      <p class="card-meta">CSCI 1115G, Lab 6 &middot; Fall 2026</p>
+      <h3>What I did</h3>
       <p>
-        This year my daughter asked to have a garden. Man, did that rekindle a love for gardening that
-        I had years prior. I made a massive 20'x40' plot, trucked compost in and tilled into the land, laid
-        out 15 rows. I even ran plumbing to the garden, along with low-voltage wiring to 4 separate solenoid valves,
-        and bought a nice WiFi controlled water controller. The end result? A garden season where I had 4 invidually
-        controlled watering zones, where I did not have to go out and bake in the NM sun or get eaten alive by
-        mosquitios. We are now enjoying the fruits of our (my lol) labor. We are eating our fresh veggies for dinner,
-        pickling cucumbers, and burning our taste buds from the extra hot Hatch green chile.
+        I downloaded the U.S. Bureau of Labor Statistics' state employment data for May 2025 and
+        prepared it before analyzing anything: I filtered it to the records I needed and removed rows
+        with missing values, which I found with conditional formatting. Then I calculated the mean
+        annual salary for engineers in New Mexico and built a chart to answer a question: which states
+        employ the most petroleum engineers?
       </p>
-      <img src="assets/vegetable-garden.svg"
-           alt="Vegetable garden with fifteen rows" >
       <p>
-        <a class="file-link" href="assets/hatch-green-chile.txt" download>
-          Download my Hatch green chile roasting and freezing method
-        </a>
+        Earlier in the lab I cleaned a smaller salary dataset, removing duplicates and fixing a
+        confirmed typo and a wrong currency conversion, and saw how each fix changed the average. The
+        lesson: investigate an unusual value before you change it.
       </p>
-      <!--
-        Other media options for this requirement — pick whichever fits each
-        project instead of an image:
-
-        Embedded video (e.g. an unlisted YouTube upload):
-        <iframe width="400" height="225" src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-                title="Project demo video" frameborder="0" allowfullscreen></iframe>
-
-        Embedded audio:
-        <audio controls src="assets/your-audio-file.mp3">
-          Your browser does not support the audio element.
-        </audio>
-      -->
+      <figure class="chart-figure">
+        <svg class="chart" viewBox="0 0 440 470" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Petroleum engineers employed by state, May 2025</title>
+          <desc id="chart-desc">Horizontal bar chart of 21 states. Texas employs 9,140 petroleum engineers, more than the other 20 states combined (8,250). Oklahoma (1,450), Colorado (1,390) and California (1,060) follow; New Mexico ranks 12th with 260.</desc>
+          <line class="chart-grid" x1="104" y1="2" x2="104" y2="426" />
+          <text class="chart-tick" x="104" y="442" text-anchor="middle">0</text>
+          <line class="chart-grid" x1="164" y1="2" x2="164" y2="426" />
+          <text class="chart-tick" x="164" y="442" text-anchor="middle">2,000</text>
+          <line class="chart-grid" x1="224" y1="2" x2="224" y2="426" />
+          <text class="chart-tick" x="224" y="442" text-anchor="middle">4,000</text>
+          <line class="chart-grid" x1="284" y1="2" x2="284" y2="426" />
+          <text class="chart-tick" x="284" y="442" text-anchor="middle">6,000</text>
+          <line class="chart-grid" x1="344" y1="2" x2="344" y2="426" />
+          <text class="chart-tick" x="344" y="442" text-anchor="middle">8,000</text>
+          <line class="chart-grid" x1="404" y1="2" x2="404" y2="426" />
+          <text class="chart-tick" x="404" y="442" text-anchor="middle">10,000</text>
+          <text class="chart-tick" x="254" y="462" text-anchor="middle">Number of petroleum engineers</text>
+          <text class="chart-label chart-label--key" x="96" y="20" text-anchor="end">Texas</text>
+          <path class="chart-bar" d="M104 10h270.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-270.2z"><title>Texas: 9,140</title></path>
+          <text class="chart-value" x="384.2" y="20">9,140</text>
+          <text class="chart-label" x="96" y="40" text-anchor="end">Oklahoma</text>
+          <path class="chart-bar" d="M104 30h39.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-39.5z"><title>Oklahoma: 1,450</title></path>
+          <text class="chart-label" x="96" y="60" text-anchor="end">Colorado</text>
+          <path class="chart-bar" d="M104 50h37.7a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-37.7z"><title>Colorado: 1,390</title></path>
+          <text class="chart-label" x="96" y="80" text-anchor="end">California</text>
+          <path class="chart-bar" d="M104 70h27.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-27.8z"><title>California: 1,060</title></path>
+          <text class="chart-label" x="96" y="100" text-anchor="end">Louisiana</text>
+          <path class="chart-bar" d="M104 90h17.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-17.3z"><title>Louisiana: 710</title></path>
+          <text class="chart-label" x="96" y="120" text-anchor="end">Pennsylvania</text>
+          <path class="chart-bar" d="M104 110h14a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-14z"><title>Pennsylvania: 600</title></path>
+          <text class="chart-label" x="96" y="140" text-anchor="end">Michigan</text>
+          <path class="chart-bar" d="M104 130h13.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-13.4z"><title>Michigan: 580</title></path>
+          <text class="chart-label" x="96" y="160" text-anchor="end">West Virginia</text>
+          <path class="chart-bar" d="M104 150h7.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-7.4z"><title>West Virginia: 380</title></path>
+          <text class="chart-label" x="96" y="180" text-anchor="end">Alaska</text>
+          <path class="chart-bar" d="M104 170h4.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-4.4z"><title>Alaska: 280</title></path>
+          <text class="chart-label" x="96" y="200" text-anchor="end">Utah</text>
+          <path class="chart-bar" d="M104 190h4.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-4.4z"><title>Utah: 280</title></path>
+          <text class="chart-label" x="96" y="220" text-anchor="end">Wyoming</text>
+          <path class="chart-bar" d="M104 210h4.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-4.4z"><title>Wyoming: 280</title></path>
+          <text class="chart-label chart-label--key" x="96" y="240" text-anchor="end">New Mexico</text>
+          <path class="chart-bar" d="M104 230h3.8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-3.8z"><title>New Mexico: 260</title></path>
+          <text class="chart-value" x="117.8" y="240">260</text>
+          <text class="chart-label" x="96" y="260" text-anchor="end">Ohio</text>
+          <path class="chart-bar" d="M104 250h2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-2z"><title>Ohio: 200</title></path>
+          <text class="chart-label" x="96" y="280" text-anchor="end">Washington</text>
+          <path class="chart-bar" d="M104 270h1.7a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-1.7z"><title>Washington: 190</title></path>
+          <text class="chart-label" x="96" y="300" text-anchor="end">Nebraska</text>
+          <path class="chart-bar" d="M104 290h0.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-0.5z"><title>Nebraska: 150</title></path>
+          <text class="chart-label" x="96" y="320" text-anchor="end">North Dakota</text>
+          <path class="chart-bar" d="M104 310h3.9v12h-3.9z"><title>North Dakota: 130</title></path>
+          <text class="chart-label" x="96" y="340" text-anchor="end">Kansas</text>
+          <path class="chart-bar" d="M104 330h3.3v12h-3.3z"><title>Kansas: 110</title></path>
+          <text class="chart-label" x="96" y="360" text-anchor="end">Tennessee</text>
+          <path class="chart-bar" d="M104 350h2.1v12h-2.1z"><title>Tennessee: 70</title></path>
+          <text class="chart-label" x="96" y="380" text-anchor="end">Alabama</text>
+          <path class="chart-bar" d="M104 370h1.5v12h-1.5z"><title>Alabama: 50</title></path>
+          <text class="chart-label" x="96" y="400" text-anchor="end">Florida</text>
+          <path class="chart-bar" d="M104 390h1.2v12h-1.2z"><title>Florida: 40</title></path>
+          <text class="chart-label" x="96" y="420" text-anchor="end">Minnesota</text>
+          <path class="chart-bar" d="M104 410h1.2v12h-1.2z"><title>Minnesota: 40</title></path>
+        </svg>
+        <figcaption>
+          Texas alone employs more petroleum engineers than the other 20 states combined. Data: U.S.
+          Bureau of Labor Statistics, May 2025. I redrew the chart from my Lab 6 workbook for this page.
+        </figcaption>
+      </figure>
+      <details class="chart-data">
+        <summary>Show the chart's data as a table</summary>
+        <table>
+          <caption>Petroleum engineers employed by state, May 2025</caption>
+          <thead><tr><th scope="col">State</th><th scope="col">Engineers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Texas</th><td>9,140</td></tr>
+            <tr><th scope="row">Oklahoma</th><td>1,450</td></tr>
+            <tr><th scope="row">Colorado</th><td>1,390</td></tr>
+            <tr><th scope="row">California</th><td>1,060</td></tr>
+            <tr><th scope="row">Louisiana</th><td>710</td></tr>
+            <tr><th scope="row">Pennsylvania</th><td>600</td></tr>
+            <tr><th scope="row">Michigan</th><td>580</td></tr>
+            <tr><th scope="row">West Virginia</th><td>380</td></tr>
+            <tr><th scope="row">Alaska</th><td>280</td></tr>
+            <tr><th scope="row">Utah</th><td>280</td></tr>
+            <tr><th scope="row">Wyoming</th><td>280</td></tr>
+            <tr><th scope="row">New Mexico</th><td>260</td></tr>
+            <tr><th scope="row">Ohio</th><td>200</td></tr>
+            <tr><th scope="row">Washington</th><td>190</td></tr>
+            <tr><th scope="row">Nebraska</th><td>150</td></tr>
+            <tr><th scope="row">North Dakota</th><td>130</td></tr>
+            <tr><th scope="row">Kansas</th><td>110</td></tr>
+            <tr><th scope="row">Tennessee</th><td>70</td></tr>
+            <tr><th scope="row">Alabama</th><td>50</td></tr>
+            <tr><th scope="row">Florida</th><td>40</td></tr>
+            <tr><th scope="row">Minnesota</th><td>40</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <h3>Skills it shows</h3>
+      <ul class="tag-list tag-list--compact">
+        <li>Microsoft Excel</li>
+        <li>Data Cleaning</li>
+        <li>Data Visualization</li>
+        <li>Reading Data Documentation</li>
+      </ul>
     </article>
 
     <article class="card accent-mint" aria-labelledby="project3-heading">
-      <h2 id="project3-heading">Vacationing</h2>
+      <h2 id="project3-heading">Project Jupiter: Weighing an AI Data Center</h2>
+      <p class="card-meta">CSCI 1115G, Lab 8 &middot; team of three &middot; Fall 2026</p>
+      <h3>What I did</h3>
       <p>
-        Maybe not a project per se, but I'd argue the planning into each trip is a project on it's own.
-        My family and I love to vacation. We like travelling to new places, seeing different scenery of this
-        beautiful Earth, getting a sense of other cultures, and eating delicious food. I think giving my daughter's
-        life experiences will give them a better understanding and appreciation in their view of the world. Our
-        most beloved vacation was to Maui, Hawaii in which we had a phenomenal time snorkeling, pineapple picking, sunrise
-        watching from atop the mountain peak, lounging at the pool, and driving the road to Hana.
+        Project Jupiter is a proposed AI data-center campus in Do&ntilde;a Ana County, New Mexico. Our
+        team's job wasn't to pick a side but to work out what an informed person would need to know,
+        focusing on whether AI really needs infrastructure on this scale. I organized the team: I
+        proposed how to split the work, set the schedule, tracked progress in a shared checklist and
+        assembled our report. My own research covered the campus's role in AI computing: who would use
+        it, how much power and computing hardware it would need, and what wasn't confirmed yet.
       </p>
-      <img src="assets/maui-vacation.svg"
-           alt="Sunrise over a Maui volcano peak" >
       <p>
-        <a class="file-link" href="assets/next-vacation.ics" download>
-          Download my &ldquo;Next Vacation&rdquo; for your calendar
-        </a>
+        We compared sources from the developers, news outlets and independent researchers, listed the
+        benefits, risks and unknowns, and settled on &ldquo;support with conditions&rdquo;: independent
+        checks of its power and water use, firm protection for utility customers, and evidence of real
+        demand.
       </p>
+      <h3>Skills it shows</h3>
+      <ul class="tag-list tag-list--compact">
+        <li>Research</li>
+        <li>Source Evaluation</li>
+        <li>Evidence-Based Decisions</li>
+        <li>Team Coordination</li>
+        <li>Technical Writing</li>
+      </ul>
+    </article>
+
+    <article class="card" aria-labelledby="project4-heading">
+      <h2 id="project4-heading">My Homelab</h2>
+      <p class="card-meta">Personal project &middot; ongoing</p>
+      <h3>What I did</h3>
+      <p>
+        Outside of class I run a homelab built around a
+        <a href="https://store.45homelab.com/configure/hl15" target="_blank" rel="noopener">45Drives HL15</a>
+        server, which runs my virtual machines and Docker containers. I ran fiber and Cat6 cabling
+        through my home to a <a href="https://store.ui.com/us/en" target="_blank" rel="noopener">Ubiquiti</a>
+        network, with the servers on their own VLAN. It's where I practice standing services up,
+        breaking them and rolling them back safely, and it's what hosts this website.
+      </p>
+      <img src="assets/hl15-front-panel.svg"
+           alt="HL15 server front panel" >
+      <h3>Skills it shows</h3>
+      <ul class="tag-list tag-list--compact">
+        <li>Linux Server Administration</li>
+        <li>Virtualization &amp; Docker</li>
+        <li>Network Design &amp; Cabling</li>
+        <li>Git-Based Deployment</li>
+      </ul>
     </article>
   </main>
 
