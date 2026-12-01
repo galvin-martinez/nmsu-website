@@ -11,7 +11,7 @@ drag-and-drop site builder, which satisfies the lab's "Advanced" option.
 public/
   index.html          Home — hero, contact links, About, Explore
   experience.html     Education / Skills / Interests / Career goals
-  projects.html       Homelabbing, Gardening, Rest and Relaxation
+  projects.html       Evidence of my work (Lab 9): this site, Lab 6 chart, Project Jupiter, homelab
   404.html            Custom not-found page (served by nginx error_page)
   assets/
     style.css         Whole site's styles, incl. light/dark theming
@@ -27,6 +27,22 @@ compose.yaml          Stack definition Komodo builds & runs
 
 The `public/` name is a leftover from GitLab's "Pages/Plain HTML" template.
 We are **not** using GitLab Pages — Komodo builds this into a container.
+
+## Lab 9 changes and rolling back
+
+The CSCI 1115G final project (Lab 9, due 2026-12-05) reworked the site for a
+professional audience: a shorter About Me, course skills on the Experience
+page, and a Projects page of evidence (what I did, what skill it shows), with
+the Lab 6 chart drawn as inline SVG. The Gardening and Vacationing cards came
+off Projects (a line about each moved to Interests); `hatch-green-chile.txt`
+and `next-vacation.ics` stay in `assets/`, unlinked.
+
+The site as it was before is the **`pre-lab9`** branch. To put it back after
+the course, revert the Lab 9 merge, or restore the files from that branch:
+
+```bash
+git checkout pre-lab9 -- public README.md && git commit -m "Roll back Lab 9 changes"
+```
 
 ## Local preview
 
