@@ -702,6 +702,31 @@ section h3 {
   opacity: 0.75;
 }
 
+/* Two drawings of the same chart: the wide one, and a compact one for
+   phones whose text would otherwise shrink below ~10px. Only one shows. */
+.chart--narrow {
+  display: none;
+  max-width: 24rem;
+}
+
+.chart--narrow .chart-label,
+.chart--narrow .chart-value {
+  font-size: 11px;
+}
+
+.chart--narrow .chart-tick {
+  font-size: 10px;
+}
+
+@media (max-width: 30rem) {
+  .chart--wide {
+    display: none;
+  }
+  .chart--narrow {
+    display: block;
+  }
+}
+
 .chart-figure figcaption {
   color: var(--color-muted);
   font-size: 0.95rem;
